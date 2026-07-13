@@ -1,0 +1,214 @@
+```html
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <!-- Thẻ meta quan trọng nhất để fix giao diện chuẩn trên mọi điện thoại -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Gửi anh Bo...</title>
+    <!-- Phông chữ Quicksand hỗ trợ tiếng Việt tuyệt đối, bo tròn dễ thương -->
+    <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body {
+            font-family: 'Quicksand', sans-serif;
+            background-color: #FEFCE8; 
+            overflow-x: hidden;
+            color: #374151;
+            /* Đảm bảo nền mượt */
+            -webkit-font-smoothing: antialiased;
+        }
+
+        .letter-box {
+            /* Tăng độ đặc của nền để dễ đọc chữ trên điện thoại */
+            background-color: rgba(255, 255, 255, 0.97);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 8px 30px rgba(234, 179, 8, 0.15);
+        }
+
+        /* --- CSS Định vị 5 bông hoa TỐI ƯU CHO ĐIỆN THOẠI --- */
+        .sunflower {
+            position: fixed;
+            z-index: -1;
+            pointer-events: none;
+            opacity: 0.85;
+        }
+        /* Canh chỉnh lại tọa độ để không bị cắt nửa trên màn hình nhỏ */
+        .sf-1 { top: -10px; left: -10px; transform: scale(0.65) rotate(15deg); }
+        .sf-2 { top: 12%; right: -20px; transform: scale(0.75) rotate(-25deg); opacity: 0.7; }
+        .sf-3 { bottom: 10px; left: -15px; transform: scale(0.7) rotate(45deg); opacity: 0.9; }
+        .sf-4 { bottom: 22%; right: -10px; transform: scale(0.55) rotate(-15deg); }
+        .sf-5 { top: 45%; left: -25px; transform: scale(0.6) rotate(70deg); opacity: 0.6; }
+
+        /* Nếu là màn hình máy tính/tablet thì hoa sẽ tự to ra lại */
+        @media (min-width: 640px) {
+            .sf-1 { top: -20px; left: -20px; transform: scale(1) rotate(15deg); }
+            .sf-2 { top: 15%; right: -40px; transform: scale(1.2) rotate(-25deg); }
+            .sf-3 { bottom: -20px; left: 10px; transform: scale(1.1) rotate(45deg); }
+            .sf-4 { bottom: 25%; right: -20px; transform: scale(0.8) rotate(-15deg); }
+            .sf-5 { top: 40%; left: -30px; transform: scale(0.9) rotate(70deg); }
+        }
+
+        /* Hiệu ứng nhấp nháy nhẹ cho nút */
+        .pulse-btn {
+            animation: pulse 2s infinite;
+        }
+        @keyframes pulse {
+            0% { box-shadow: 0 0 0 0 rgba(234, 179, 8, 0.7); }
+            70% { box-shadow: 0 0 0 10px rgba(234, 179, 8, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(234, 179, 8, 0); }
+        }
+    </style>
+</head>
+<!-- Điều chỉnh padding cho phù hợp màn hình dọc của điện thoại -->
+<body class="min-h-screen relative py-6 px-3 sm:py-12 sm:px-6">
+
+    <!-- ĐỊNH NGHĨA SVG HOA -->
+    <svg width="0" height="0" class="hidden">
+        <defs>
+            <g id="sunflower-graphic">
+                <!-- Lớp cánh sau -->
+                <g fill="#F59E0B">
+                    <ellipse cx="100" cy="40" rx="12" ry="45" transform="rotate(0 100 100)"/>
+                    <ellipse cx="100" cy="40" rx="12" ry="45" transform="rotate(30 100 100)"/>
+                    <ellipse cx="100" cy="40" rx="12" ry="45" transform="rotate(60 100 100)"/>
+                    <ellipse cx="100" cy="40" rx="12" ry="45" transform="rotate(90 100 100)"/>
+                    <ellipse cx="100" cy="40" rx="12" ry="45" transform="rotate(120 100 100)"/>
+                    <ellipse cx="100" cy="40" rx="12" ry="45" transform="rotate(150 100 100)"/>
+                </g>
+                <!-- Lớp cánh trước -->
+                <g fill="#FDE047" stroke="#EAB308" stroke-width="1.5">
+                    <ellipse cx="100" cy="45" rx="10" ry="40" transform="rotate(15 100 100)"/>
+                    <ellipse cx="100" cy="45" rx="10" ry="40" transform="rotate(45 100 100)"/>
+                    <ellipse cx="100" cy="45" rx="10" ry="40" transform="rotate(75 100 100)"/>
+                    <ellipse cx="100" cy="45" rx="10" ry="40" transform="rotate(105 100 100)"/>
+                    <ellipse cx="100" cy="45" rx="10" ry="40" transform="rotate(135 100 100)"/>
+                    <ellipse cx="100" cy="45" rx="10" ry="40" transform="rotate(165 100 100)"/>
+                </g>
+                <!-- Nhụy hoa -->
+                <circle cx="100" cy="100" r="32" fill="#451A03" />
+                <circle cx="100" cy="100" r="28" fill="#78350F" stroke="#92400E" stroke-width="2" stroke-dasharray="3,3" />
+                <circle cx="100" cy="100" r="15" fill="#451A03" opacity="0.6"/>
+            </g>
+        </defs>
+    </svg>
+
+    <!-- 5 BÔNG HOA -->
+    <svg class="sunflower sf-1" width="200" height="200" viewBox="0 0 200 200"><use href="#sunflower-graphic" /></svg>
+    <svg class="sunflower sf-2" width="200" height="200" viewBox="0 0 200 200"><use href="#sunflower-graphic" /></svg>
+    <svg class="sunflower sf-3" width="200" height="200" viewBox="0 0 200 200"><use href="#sunflower-graphic" /></svg>
+    <svg class="sunflower sf-4" width="200" height="200" viewBox="0 0 200 200"><use href="#sunflower-graphic" /></svg>
+    <svg class="sunflower sf-5" width="200" height="200" viewBox="0 0 200 200"><use href="#sunflower-graphic" /></svg>
+
+    <!-- NỘI DUNG BỨC THƯ -->
+    <!-- Chỉnh padding p-5 cho mobile để không viền không bị quá dày -->
+    <div class="w-full max-w-2xl mx-auto letter-box rounded-2xl p-5 sm:p-10 border border-yellow-200 relative z-10">
+        
+        <div class="text-gray-400 font-bold mb-4 text-sm">6726</div>
+        
+        <!-- Chỉnh cỡ chữ heading vừa phải cho mobile -->
+        <h1 class="text-2xl sm:text-4xl text-yellow-600 font-bold mb-5 leading-snug">Hế Lô lại là Hy đâyyyyy</h1>
+
+        <!-- Chỉnh cỡ chữ nội dung chuẩn mobile (text-[15px]) -->
+        <div class="space-y-4 text-[15px] sm:text-lg text-gray-800 font-medium leading-relaxed text-justify">
+            <p>
+                Chào anh Bo nhaaaa, mình biết nhau chắc cũng đã tớ móc 6-7 năm trời rồi ha, sinh nhật cũng chúc chắc 4 lần rùi -,- hệ hệ, không biết có sót ở năm nào chứ cố gắng để ý để chúc rùiiii đó
+            </p>
+            <p>
+                Có lẽ 1/9 tới em sẽ không còn cơ hội để có thể chúc sinh nhật anh nữa cũng hong muốn làm anh suy nghĩ trong ngày vui của anh cho nên là em sẽ tặng quà từ bi dờ cho chắc nhenn, em hăm có hứa dới anh nhưng mà em có nói với bản thân mình rùii nên sẽ lắp tặng cho anh cái nìiii
+            </p>
+            <p>
+                Em chúc anh Bo tuổi mới vui vẻ và hạnh phúc và nhiệt huyết hơn trong cuộc sống nhất là trong học tập, năm sau năm 3 rồi em mong rằng anh Bo luôn nổ lực hoàn thành tốt chương trình đào tạo cũng như là sẽ có được tấm bằng mà anh đã chọn tiếp tục con đường anh đã chọn nhen
+            </p>
+            <p>
+                Thật ra em chẳng mong gì hơn đâu em mong chỉ là anh Bo có một cuộc sống hạnh phúc và vui vẻ, hài lòng với chính bản thân mình, không tự ti và không chịu đựng vấn đề tiêu cực một mình nha
+            </p>
+
+            <ul class="space-y-4 pt-3">
+                <li class="flex items-start gap-2">
+                    <span class="font-bold text-yellow-600 mt-1">-</span>
+                    <span><strong>Không nịnh!</strong> Điều khiến em trân trọng anh hăm chỉ là những gì anh làm được cho em mà là cách anh sống thay vì chỉ tồn tại, thời gian qua Hy đã thấy Bo biết yêu thương biết quan tâm và biết sẽ chia với các hoàn cảnh khó khăn hơn dới anh đã cùng em đi hiến máu (hmmm em rủ bạn chả ai đi, có mỗi anh thôi) có một câu nói của trường Văn Hiến mà em rất thích á "Thành Nhân trước Thành Danh" anh đã và đang hoàn thiện chữ "Nhân" trong đó rùiii em tin sau này anh sẽ luôn cố gắn giữ vững và phát triển tinh thần đó sau này để không chỉ thành công mà còn đính kèm một trái tim lương thiện nhaaa</span>
+                </li>
+                <li class="flex items-start gap-2">
+                    <span class="font-bold text-yellow-600 mt-1">-</span>
+                    <span><strong>Giảm cân là tốt</strong> nhưng mong anh vì mình vì sức khoẻ mà giảm cân chứ không phải vì một lời nói hay áp lực từ người khác nhưng quan trọng nhất đừng có quá đặt nặng chuyện cân nặng hay ngoại hình, anh không phải tự ti về bản thân mình một chút nào hết. Trong mắt em, anh vẫn luôn là phiên bản hoàn hảo nhất của chính mình rồi :3</span>
+                </li>
+                <li class="flex items-start gap-2">
+                    <span class="font-bold text-yellow-600 mt-1">-</span>
+                    <span><strong>Học tập là tốt</strong> nhưng đừng chờ đến ngày thi mới học, nên học dần từ từ đi cái cách anh học tới sáng đó làm những người quan tâm anh không coá vui đâu, sau này cố gắng không học cái kiểu đó như hồi bữa nha, thiệt sự là Hy hong vui và đổi lại là gia đình hay ai cũng hong vui đâu</span>
+                </li>
+                <li class="flex items-start gap-2">
+                    <span class="font-bold text-yellow-600 mt-1">-</span>
+                    <span><strong>Sau chạy xe cẩn thận</strong> nhìn trước ngó sau và chạy chậm thôi đó, nhớ là "nhìn trước ngó sau" nhất là khi sang đường, em không có ngồi sau anh để mà nhắc đâu đó nha, nhớ tới bản thân mình thì đừng cố mà chạy xe cho ẩu tả, mình đã và suýt bị đun mấy lần ròi á -.- đợt đó hên là nhẹ và hỏng sao đó, thặc tức dận</span>
+                </li>
+                <li class="flex items-start gap-2">
+                    <span class="font-bold text-yellow-600 mt-1">-</span>
+                    <span><strong>Sau ăn uống</strong> đừng mê ăn gà xúc xích, ba rọi hay đồ chiên nhiều quá dễ bị bệnh lắm đó nha, ăn gì cũng vừa đủ thôi không đói con mắt à</span>
+                </li>
+            </ul>
+
+            <p class="pt-3 text-yellow-700 font-bold">Nói thì nói nhiều dị đó chứ đại ý là 5 câu sau thui nhaaaa:</p>
+            <ul class="space-y-2">
+                <li class="flex items-start gap-2">
+                    <span class="font-bold text-gray-800">-</span>
+                    <span>Biết yêu thương và trân trọng chính mìnhh</span>
+                </li>
+                <li class="flex items-start gap-2">
+                    <span class="font-bold text-gray-800">-</span>
+                    <span>Gia đình vui vẻ bình an và hạnh phúc</span>
+                </li>
+                <li class="flex items-start gap-2">
+                    <span class="font-bold text-gray-800">-</span>
+                    <span>Học tập tốt</span>
+                </li>
+                <li class="flex items-start gap-2">
+                    <span class="font-bold text-gray-800">-</span>
+                    <span>Sống lành mạnh và chú ý an toàn của bản thân nhenn</span>
+                </li>
+                <li class="flex items-start gap-2">
+                    <span class="font-bold text-gray-800">-</span>
+                    <span>Ngày càng hạnh phúc hơn nhaaaaaa, em chỉ mong như vậy thôi</span>
+                </li>
+                <li class="flex items-start gap-2">
+                    <span class="font-bold text-gray-800">-</span>
+                    <span>À thêm nữa là chúc ba mẹ anh chị và gia đình của anh luôn khoẻ mạnh, bình an nhaa</span>
+                </li>
+            </ul>
+
+            <!-- Khu vực hướng dẫn cắm hoa -->
+            <div class="mt-8 bg-yellow-50/70 p-5 rounded-2xl border border-yellow-200 flex flex-col items-center">
+                <h3 class="text-base sm:text-lg font-bold text-yellow-700 mb-4 text-center">Có thể cắm hoa em tặng như thế này 🌻</h3>
+                
+                <!-- Khung ảnh kiểu Polaroid dễ thương -->
+                <div class="bg-white p-2 pb-8 rounded-lg shadow-sm border border-gray-200 transform -rotate-2 hover:rotate-0 transition-transform duration-300 max-w-[220px] w-full relative">
+                    <!-- Ảnh hoa của Hy -->
+                    <img src="https://i.ibb.co/cKGT2Yjm/image.jpg" alt="Mẫu cắm hoa" class="w-full h-auto rounded object-cover border border-gray-100" onerror="this.onerror=null; this.src='https://placehold.co/400x500/FEFCE8/EAB308?text=Hoa+Của+Hy'">
+                </div>
+                
+                <p class="text-[13px] sm:text-sm text-gray-600 mt-4 text-center italic leading-relaxed">
+                    * Trong đó em có để giấy hướng dẫn lắp, nếu em đóng gói làm rơi một số chi tiết anh xem rồi lắp lại nhen anh
+                </p>
+            </div>
+
+            <div class="mt-10 pt-6 border-t border-yellow-200 flex flex-col items-center">
+                <p class="text-center mb-5 text-sm sm:text-base text-red-500 font-bold">
+                    Đeo tai nghe và vặn nhỏ âm lượng trước khi nghe :>
+                </p>
+                <!-- Nút ghi âm dễ bấm trên điện thoại -->
+                <a href="https://drive.google.com/file/d/1l8b-UWzz-haARoerst2sami5u_e9RZcO/view?usp=drivesdk" target="_blank" rel="noopener noreferrer" 
+                   class="pulse-btn w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-yellow-400 hover:bg-yellow-500 active:bg-yellow-600 text-yellow-950 font-bold py-3.5 px-6 rounded-2xl shadow-md transition-colors">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z" />
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                    </svg>
+                    Mở File Ghi Âm
+                </a>
+            </div>
+        </div>
+    </div>
+
+</body>
+</html>
+
+
+```
